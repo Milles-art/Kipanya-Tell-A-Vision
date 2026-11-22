@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><link rel="stylesheet" href="/_hercules/font/css2.css" data-precedence="default"/><link rel="stylesheet" href="/assets/index-ZW-Lpwwk.css"/><link rel="stylesheet" href="/fixes.css" data-precedence="default"/><title>Kipanya Tell A Vision</title><meta name="description" content="Watch Kipanya Tell A Vision inside Kipanya: Kalamu, 10%, Watafutaji, KayPee Joint and more. Organized by theme, straight from YouTube."/><link rel="modulepreload" href="/assets/index-Qwgoag_7.js" fetchPriority="low"/><link rel="modulepreload" href="/assets/videos-CFeOphzL.js" fetchPriority="low"/><link rel="modulepreload" href="/assets/react-dom-BozmcWac.js" fetchPriority="low"/><link rel="modulepreload" href="/assets/schemas-D258Wf2p.js" fetchPriority="low"/><link rel="modulepreload" href="/assets/useSelector-DYvZMLlu.js" fetchPriority="low"/><link rel="modulepreload" href="/assets/button-C5_6EUEX.js" fetchPriority="low"/><link rel="modulepreload" href="/assets/useOnMount-BIU45bO0.js" fetchPriority="low"/><link rel="icon" href="/favicon.ico"/><meta name="robots" content="noindex"/><script type="module" async fetchpriority="low" src="/_hercules/i.128m0g0qvu.js"></script></head><body><script>(function(){try{var t=localStorage.getItem("theme");if(t!=='light'&&t!=='dark'&&t!=='system'){t="system"}var d=matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='system'?(d?'dark':'light'):t;var e=document.documentElement;e.classList.add(r);e.style.colorScheme=r}catch(e){}})();;document.currentScript.remove()</script><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false" data-react-aria-top-layer="true"></section><div class="min-h-screen flex items-center justify-center bg-background"><div class="text-center space-y-6"><div class="space-y-2"><h1 class="text-6xl font-bold text-muted-foreground">404</h1><h2 class="text-2xl font-semibold">Page Not Found</h2></div><p class="text-lg text-muted-foreground max-w-md mx-auto">This page does not exist.</p><div class="pt-4"><a class="group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 bg-primary text-primary-foreground hover:bg-primary/80 h-9 gap-1.5 px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2" href="/">Return to Home</a></div></div></div><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-Qwgoag_7.js","/assets/videos-CFeOphzL.js","/assets/react-dom-BozmcWac.js","/assets/schemas-D258Wf2p.js","/assets/useSelector-DYvZMLlu.js","/assets/button-C5_6EUEX.js","/assets/useOnMount-BIU45bO0.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-Qwgoag_7.js"}}]}}},matches:$R[8]=[$R[9]={i:"__root__#",u:1795357744887,s:"success",b:$R[10]={auth:$R[11]={user:null}},ssr:!0,g:!0}],dehydratedData:$R[12]={query:$R[13]={stream:$R[14]=($R[15]=(stream) => new ReadableStream({ start(controller) {
+	stream.on({
+		next(value) {
+			try {
+				controller.enqueue(value);
+			} catch (_error) {}
+		},
+		throw(value) {
+			controller.error(value);
+		},
+		return() {
+			try {
+				controller.close();
+			} catch (_error) {}
+		}
+	});
+} }))($R[16]=($R[17]=(live) => {
+	const buffer = [];
+	const listeners = [];
+	let alive = true;
+	let success = false;
+	let count = 0;
+	const internal = {
+		flush(value, mode, x) {
+			live > 1 || buffer.push(value);
+			for (x = 0; x < count; x++) {
+				const listener = listeners[x];
+				if (listener) listener[mode](value);
+			}
+		},
+		up(listener, x, z, current) {
+			for (x = 0, z = buffer.length; x < z; x++) {
+				current = buffer[x];
+				if (!alive && x === z - 1) listener[success ? "return" : "throw"](current);
+				else listener.next(current);
+			}
+		},
+		on(listener, temp = 0) {
+			if (live > 1) throw new Error("Stream consumed");
+			let subscribed = alive;
+			if (alive) {
+				for (temp = 0; temp < count; temp++) if (!listeners[temp]) break;
+				if (temp === count) count++;
+				listeners[temp] = listener;
+			}
+			internal.up(listener);
+			if (live) {
+				live = 2;
+				buffer.length = 0;
+			}
+			return () => {
+				if (alive && subscribed) {
+					subscribed = false;
+					listeners[temp] = void 0;
+					while (count > 0 && !listeners[count - 1]) count--;
+					listeners.length = count;
+				}
+			};
+		}
+	};
+	return {
+		__SEROVAL_STREAM__: true,
+		on(listener) {
+			return internal.on(listener);
+		},
+		next(value) {
+			if (alive) internal.flush(value, "next");
+		},
+		throw(value) {
+			if (alive) {
+				internal.flush(value, "throw");
+				alive = false;
+				success = false;
+				listeners.length = 0;
+			}
+		},
+		return(value) {
+			if (alive) {
+				internal.flush(value, "return");
+				alive = false;
+				success = true;
+				listeners.length = 0;
+			}
+		}
+	};
+})())}}})($R["tsr"]);{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="/assets/index-Qwgoag_7.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script><script>($R=>$R[16].return(void 0))($R["tsr"]);$_TSR.e();document.currentScript.remove()</script><script>
+  (function () {
+    function initHerculesBadge() {
+      const badge = document.getElementById("hg6jss9");
+      if (!badge) return;
+
+      // Get referral information
+      const hostname = window.location.hostname || "unknown";
+      const pageUrl = encodeURIComponent(window.location.origin + window.location.pathname);
+
+      // Build tracking URL with UTM parameters
+      const baseUrl = "https://hercules.app";
+      const params = new URLSearchParams({
+        utm_source: hostname,
+        utm_medium: "watermark_banner",
+        utm_campaign: "built_with_hercules",
+        referrer: pageUrl,
+      });
+
+      // Update the CTA href with tracking parameters
+      const cta = document.getElementById("hg6jss9-cta");
+      if (cta) {
+        cta.href = baseUrl + "?" + params.toString();
+      }
+    }
+
+    // Initialize when DOM is ready
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initHerculesBadge);
+    } else {
+      initHerculesBadge();
+    }
+  })();
+</script>
+<aside
+  id="hg6jss9"
+  role="complementary"
+  aria-label="Built with Hercules"
+  style="
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    font-family:
+      -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;,
+      Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    pointer-events: none;
+    user-select: none;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+  "
+>
+  <a
+    id="hg6jss9-cta"
+    href="https://hercules.app"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Built with Hercules"
+    style="
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      text-decoration: none;
+      color: inherit;
+      white-space: nowrap;
+      pointer-events: auto;
+    "
+  >
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      style="flex-shrink: 0"
+    >
+      <path d="m7.99 0-7.01 9.38 6.02-.42-4.96 7.04 12.96-10-7.01.47 7.01-6.47z"></path>
+    </svg>
+    <span>Built with <strong>Hercules</strong></span>
+  </a>
+</aside>
+<style>
+  /* Light mode styles */
+  @media (prefers-color-scheme: light) {
+    #hg6jss9 {
+      background-color: #1a1a1a !important;
+      color: #ffffff !important;
+    }
+
+    #hg6jss9-cta:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+    }
+  }
+
+  /* Dark mode styles */
+  @media (prefers-color-scheme: dark) {
+    #hg6jss9 {
+      background-color: #1a1a1a !important;
+      color: #ffffff !important;
+      box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+    }
+
+    #hg6jss9-cta:hover {
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.15) !important;
+    }
+  }
+
+  #hg6jss9-cta:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  @media (max-width: 640px) {
+    #hg6jss9 {
+      bottom: 12px !important;
+      right: 12px !important;
+      font-size: 12px !important;
+    }
+  }
+
+  @media print {
+    #hg6jss9 {
+      display: none !important;
+    }
+  }
+</style>
+</body></html>
