@@ -89,13 +89,18 @@ const server = http.createServer((req, res) => {
 
   const ext = path.extname(filePath).toLowerCase();
   let contentType = MIME[ext] || "application/octet-stream";
+  // The upstream font stylesheet has an extensionless URL, mirrored as
+  // _hercules/font/css2/index.html — serve it as CSS, not HTML.
+  if (filePath.endsWith(path.join("_hercules", "font", "css2", "index.html"))) {
+    contentType = "text/css; charset=utf-8";
+  }
   // Downloaded CDN avatars can have no extension; they are JPEGs.
   if (!ext && filePath.includes(path.sep + "ext" + path.sep)) contentType = "image/jpeg";
   res.writeHead(status, {
     "Content-Type": contentType,
     "Cache-Control": "no-cache",
   });
-  if (ext === ".html") {
+  if (ext === ".html" && contentType.startsWith("text/html")) {
     res.end(freshen(fs.readFileSync(filePath, "utf8")));
   } else {
     fs.createReadStream(filePath).pipe(res);
