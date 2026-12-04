@@ -57,6 +57,24 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // TanStack server functions: the live app answers these with serialized JSON.
+  // Captured responses are served locally so client-side navigation works offline.
+  if (urlPath.startsWith("/_serverFn/")) {
+    const hash = path.basename(urlPath);
+    const saved = path.join(__dirname, "server-fns", `${hash}.json`);
+    const body = fs.existsSync(saved)
+      ? fs.readFileSync(saved, "utf8")
+      : '{"t":10,"i":0,"p":{"k":["result"],"v":[{"t":2,"s":1}]},"o":0}';
+    req.resume();
+    res.writeHead(200, {
+      "Content-Type": "application/json",
+      "x-tss-serialized": "true",
+      "Cache-Control": "no-cache",
+    });
+    res.end(body);
+    return;
+  }
+
   let filePath = safeJoin(PUBLIC, urlPath);
   if (!filePath) {
     res.writeHead(403).end("Forbidden");

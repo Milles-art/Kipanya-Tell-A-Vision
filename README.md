@@ -26,7 +26,9 @@ No install step, no build step, no dependencies.
 
 - `public/` — the static frontend (serve this directory)
 - `server.js` — zero-dependency Node static server with route/prerender
-  handling and SPA fallback
+  handling, SPA fallback and local answers for TanStack server functions
+- `server-fns/` — captured JSON responses for the app's server functions, so
+  client-side navigation works without the upstream server
 
 ## Notes
 
