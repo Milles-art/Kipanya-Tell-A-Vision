@@ -57,10 +57,14 @@ mismatched labels — they were left unchanged.
 
 ## Rollback
 
-`mirror.py` re-fetches the pristine upstream build at any time. The exact
-thumbnail helper is also preserved as
+The pristine upstream build can be re-fetched from
+<https://kipanya-video-hub-107803.onhercules.app/> if it changes. The exact
+thumbnail helper is preserved as
 `public/assets/videos-CFeOphzL.js.orig-exact`, and `fixes.css` can simply be
 removed from the HTML `<head>` to restore original colors and loading.
+
+## Behavior
+
 - Working theme toggle, follows/saves, reactions, rewards, navigation, search
   and YouTube embeds on watch pages (embeds are the only thing that still needs
   the internet).
