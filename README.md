@@ -20,7 +20,7 @@ No install step, no build step, no dependencies. Open <http://localhost:5180>.
 - The complete original Vite bundle (all JS chunks, CSS, favicon, Hercules badge).
 - All fonts (Anton, Outfit, JetBrains Mono) served locally.
 - All YouTube thumbnails and the channel avatar downloaded locally under
-  `site/ext/` and rewritten into the HTML/JS — the site works offline.
+  `public/ext/` and rewritten into the HTML/JS — the site works offline.
 - Upstream `robots.txt` and the original 404 page, so audit/crawler behavior
   matches the live site.
 
@@ -29,8 +29,8 @@ No install step, no build step, no dependencies. Open <http://localhost:5180>.
 - **Sharper previews**: the thumbnail helper now prefers `maxresdefault`
   (1280×720) instead of YouTube's `hqdefault` (480×360). All high-res files
   are already local. To restore exact upstream behavior, copy
-  `site/assets/videos-CFeOphzL.js.orig-exact` over
-  `site/assets/videos-CFeOphzL.js`.
+  `public/assets/videos-CFeOphzL.js.orig-exact` over
+  `public/assets/videos-CFeOphzL.js`.
 - **No hydration error**: the server refreshes the one relative timestamp
   ("N hours ago") baked into the prerendered HTML on each request, so React
   hydration matches and the console stays clean.
@@ -40,13 +40,13 @@ No install step, no build step, no dependencies. Open <http://localhost:5180>.
   `eager`, so every thumbnail is present on first paint.
 - **Accessible notifications button**: its accessible name now includes the
   visible count (`4 new uploads`), fixing the label/name mismatch.
-- **Contrast fixes**: `site/fixes.css` raises the opacity of muted text on the
+- **Contrast fixes**: `public/fixes.css` raises the opacity of muted text on the
   colored theme panels, darkens small badge backgrounds, brightens the hero
   accent and footer labels. Lighthouse is now 1.00 on Accessibility,
   Best Practices and SEO.
 - **Video affordance**: the play badge on every thumbnail is now visible at
   rest (upstream showed it only on hover), so cards read as videos immediately.
-- **Offline fallback**: watch pages load `site/offline.js`, which shows a
+- **Offline fallback**: watch pages load `public/offline.js`, which shows a
   clear notice if the connection drops (video streams still come from YouTube).
 - The Hercules badge beacon (`/_hercules/i`) is answered locally instead of
   404ing, keeping the browser console clean.
@@ -59,7 +59,7 @@ mismatched labels — they were left unchanged.
 
 `mirror.py` re-fetches the pristine upstream build at any time. The exact
 thumbnail helper is also preserved as
-`site/assets/videos-CFeOphzL.js.orig-exact`, and `fixes.css` can simply be
+`public/assets/videos-CFeOphzL.js.orig-exact`, and `fixes.css` can simply be
 removed from the HTML `<head>` to restore original colors and loading.
 - Working theme toggle, follows/saves, reactions, rewards, navigation, search
   and YouTube embeds on watch pages (embeds are the only thing that still needs
@@ -67,11 +67,9 @@ removed from the HTML `<head>` to restore original colors and loading.
 
 ## Layout
 
-- `site/` — the mirrored static site (serve this directory)
+- `public/` — the static frontend (serve this directory)
 - `server.js` — tiny zero-dependency Node static server with route/prerender
   handling and SPA fallback
-- `mirror.py` — the script used to fetch the original site and assets; re-run it
-  to refresh the mirror if the live site changes
 
 ## Notes
 

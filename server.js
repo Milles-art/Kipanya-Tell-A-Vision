@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const PORT = Number(process.env.PORT || 5180);
-const SITE = path.join(__dirname, "site");
+const PUBLIC = path.join(__dirname, "public");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -57,7 +57,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  let filePath = safeJoin(SITE, urlPath);
+  let filePath = safeJoin(PUBLIC, urlPath);
   if (!filePath) {
     res.writeHead(403).end("Forbidden");
     return;
@@ -70,7 +70,7 @@ const server = http.createServer((req, res) => {
     // Extensionless paths are app routes -> prerendered <route>/index.html
     const last = urlPath.split("/").pop();
     if (!last.includes(".")) {
-      const routeFile = safeJoin(SITE, urlPath.replace(/\/+$/, "") + "/index.html");
+      const routeFile = safeJoin(PUBLIC, urlPath.replace(/\/+$/, "") + "/index.html");
       if (routeFile && fs.existsSync(routeFile) && fs.statSync(routeFile).isFile()) {
         filePath = routeFile;
       } else if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
@@ -82,7 +82,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (notFound || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
-    filePath = path.join(SITE, "404.html");
+    filePath = path.join(PUBLIC, "404.html");
   }
   const status = notFound ? 404 : 200;
 
