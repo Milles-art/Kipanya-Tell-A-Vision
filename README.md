@@ -36,5 +36,7 @@ No install step, no build step, no dependencies.
   to `/watch/…`, `/themes/…`, etc. show the correct prerendered page before
   React hydrates.
 - Video playback uses a YouTube iframe embed, exactly as upstream.
+- The upstream "Built with Hercules" badge and its analytics script are
+  removed; the local `_hercules/` font files remain.
 - Follows, saves, reactions, rewards, navigation, search and theme preference
   are handled by the original app code in the browser.
