@@ -1,1 +1,0 @@
-import{Y as e,q as t}from"./videos-CFeOphzL.js";import{a as n}from"./button-C5_6EUEX.js";var r=e(t(),1);function i(e){r.useEffect(e,n)}export{i as t};

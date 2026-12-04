@@ -82,7 +82,8 @@ const server = http.createServer((req, res) => {
   }
 
   if (notFound || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
-    filePath = path.join(PUBLIC, "404.html");
+    const notFoundPage = path.join(PUBLIC, "404.html");
+    filePath = fs.existsSync(notFoundPage) ? notFoundPage : path.join(PUBLIC, "index.html");
   }
   const status = notFound ? 404 : 200;
 
