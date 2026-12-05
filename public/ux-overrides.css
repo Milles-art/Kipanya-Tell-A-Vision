@@ -26,3 +26,11 @@ footer .text-primary {
   color: #b81c24;
   text-decoration: underline;
 }
+
+/* Home hero: keep the two sentences on two deliberate lines on desktop. */
+@media (min-width: 80rem) {
+  h1[class*="xl:text-8xl"] {
+    font-size: 3.75rem !important;
+    line-height: 0.95 !important;
+  }
+}
