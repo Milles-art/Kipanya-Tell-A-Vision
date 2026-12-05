@@ -3,7 +3,7 @@
 
 /* Small red labels on cream were 4.12:1; darken slightly for 4.66:1. */
 .text-primary {
-  color: #c81f27 !important;
+  color: #b81c24 !important;
 }
 /* The logo repeats in the dark footer, where a light red is legible. */
 footer .text-primary {
