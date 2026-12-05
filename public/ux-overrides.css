@@ -110,6 +110,18 @@ footer .text-primary {
 }
 
 /* Friendly message instead of a broken YouTube frame when offline. */
+/* Larger touch targets in the mobile header. */
+@media (max-width: 63.99rem) {
+  header button,
+  header a {
+    min-height: 44px !important;
+  }
+  h1[class*="xl:text-8xl"] {
+    font-size: 2.75rem !important;
+    line-height: 0.95 !important;
+  }
+}
+
 .ux-offline-notice {
   position: absolute;
   inset: 0;
