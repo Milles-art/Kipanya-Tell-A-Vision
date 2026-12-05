@@ -30,12 +30,12 @@ class Video extends Model
 
     public function playlist(): BelongsTo
     {
-        return $this->belongsTo(VideoPlaylist::class);
+        return $this->belongsTo(VideoPlaylist::class, 'playlist_id');
     }
 
     public function theme(): BelongsTo
     {
-        return $this->belongsTo(VideoTheme::class);
+        return $this->belongsTo(VideoTheme::class, 'theme_id');
     }
 
     public function getWatchUrlAttribute(): string

@@ -25,11 +25,11 @@ class VideoTheme extends Model
 
     public function playlists(): HasMany
     {
-        return $this->hasMany(VideoPlaylist::class)->orderBy('sort_order');
+        return $this->hasMany(VideoPlaylist::class, 'theme_id')->orderBy('sort_order');
     }
 
     public function videos(): HasMany
     {
-        return $this->hasMany(Video::class)->orderByDesc('published_at');
+        return $this->hasMany(Video::class, 'theme_id')->orderByDesc('published_at');
     }
 }

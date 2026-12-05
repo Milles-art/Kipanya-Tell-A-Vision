@@ -28,11 +28,11 @@ class VideoPlaylist extends Model
 
     public function theme(): BelongsTo
     {
-        return $this->belongsTo(VideoTheme::class);
+        return $this->belongsTo(VideoTheme::class, 'theme_id');
     }
 
     public function videos(): HasMany
     {
-        return $this->hasMany(Video::class)->orderByDesc('published_at');
+        return $this->hasMany(Video::class, 'playlist_id')->orderByDesc('published_at');
     }
 }
