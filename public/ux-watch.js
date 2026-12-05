@@ -36,4 +36,21 @@
   window.addEventListener('offline', offlineNotice);
   window.addEventListener('online', offlineNotice);
   setTimeout(offlineNotice, 1200);
+
+  function youtubeLink() {
+    var player = document.querySelector('[class*="group/player"]');
+    if (!player || document.getElementById('ux-youtube-link')) return;
+    var id = window.location.pathname.split('/').filter(Boolean).pop();
+    if (!id || !/^[\w-]{11}$/.test(id)) return;
+    var a = document.createElement('a');
+    a.id = 'ux-youtube-link';
+    a.className = 'ux-youtube-link';
+    a.href = 'https://www.youtube.com/watch?v=' + id + '#comments';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = 'Join the conversation on YouTube ↗';
+    player.parentNode.insertBefore(a, player.nextSibling);
+  }
+  window.addEventListener('load', function () { setTimeout(youtubeLink, 500); });
+  setTimeout(youtubeLink, 1300);
 })();
