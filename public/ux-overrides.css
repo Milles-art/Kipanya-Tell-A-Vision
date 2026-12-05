@@ -17,3 +17,12 @@ footer .text-primary {
 .opacity-90 {
   opacity: 1 !important;
 }
+
+/* Contact fallback when no email app is configured. */
+.ux-contact-fallback {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #b81c24;
+  text-decoration: underline;
+}
