@@ -41,15 +41,15 @@
     var link = document.getElementById('ux-youtube-link');
     if (link) link.remove();
     var reactions = document.querySelector('[role="group"][aria-label="React to this video"]');
-    if (reactions) reactions.style.display = 'none';
+    if (reactions) reactions.remove();
     var off = Array.prototype.find.call(document.querySelectorAll('div'), function (d) {
       return d.children.length === 0 && d.textContent.trim() === 'Comments are off';
     });
     if (off) {
       var section = off.closest('section') || off.parentElement;
-      if (section) section.style.display = 'none';
+      if (section) section.remove();
     }
   }
-  window.addEventListener('load', function () { setTimeout(removeExtras, 500); });
-  setTimeout(removeExtras, 1300);
+  window.addEventListener('load', function () { setTimeout(removeExtras, 150); });
+  setTimeout(removeExtras, 600);
 })();
