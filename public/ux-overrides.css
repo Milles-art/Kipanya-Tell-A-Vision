@@ -87,3 +87,24 @@ footer .text-primary {
     grid-column: 1 / -1;
   }
 }
+
+/* Share confirmation on watch pages. */
+.ux-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 100;
+  transform: translate(-50%, 16px);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #111611;
+  color: #f5f3ea;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.ux-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
