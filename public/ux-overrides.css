@@ -110,6 +110,48 @@ footer .text-primary {
 }
 
 /* Friendly message instead of a broken YouTube frame when offline. */
+/* Navbar: clear active state, hover feedback and a sticky lift. */
+header.sticky {
+  box-shadow: 0 1px 10px rgba(17, 22, 17, 0.07);
+}
+header nav a {
+  position: relative;
+}
+header nav a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: #d4212a;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms ease;
+}
+header nav a:hover::after,
+header nav a[aria-current="page"]::after,
+header nav a[data-status="active"]::after {
+  transform: scaleX(1);
+}
+header nav a[aria-current="page"],
+header nav a[data-status="active"] {
+  color: #111611 !important;
+  font-weight: 700;
+}
+nav[aria-label="Mobile"] a[aria-current="page"]::before,
+nav[aria-label="Mobile"] a[data-status="active"]::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #d4212a;
+  vertical-align: middle;
+}
+
 /* Larger touch targets in the mobile header. */
 @media (max-width: 63.99rem) {
   header button,
