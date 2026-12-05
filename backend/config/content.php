@@ -16,4 +16,13 @@ return [
      * will regenerate. Defaults to the directory containing this Laravel app.
      */
     'site_path' => env('KIPANYA_SITE_PATH', dirname(base_path())),
+
+    /*
+     * Bootstrap admin account created by AdminUserSeeder.
+     */
+    'admin' => [
+        'name' => env('ADMIN_NAME', 'Kipanya Admin'),
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
 ];
