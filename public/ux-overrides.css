@@ -1,2 +1,19 @@
 /* Local UX overrides for the mirrored Kipanya Tell A Vision site.
    Visual fixes go here instead of editing the bundled stylesheet. */
+
+/* Small red labels on cream were 4.12:1; darken slightly for 4.66:1. */
+.text-primary {
+  color: #c81f27 !important;
+}
+/* The logo repeats in the dark footer, where a light red is legible. */
+footer .text-primary {
+  color: #ff6b71 !important;
+}
+
+/* Translucent text on the coloured theme cards failed contrast.
+   Full opacity keeps the design and passes on red, green and dark cards. */
+.opacity-80,
+.opacity-85,
+.opacity-90 {
+  opacity: 1 !important;
+}
