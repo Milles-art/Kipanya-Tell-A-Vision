@@ -55,3 +55,35 @@ footer .text-primary {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* Search: show more results at once and make each result easier to scan. */
+[role="dialog"][class*="sm:max-w-xl"] {
+  width: min(960px, 94vw) !important;
+  max-width: min(960px, 94vw) !important;
+}
+[role="dialog"][class*="sm:max-w-xl"] > div[class*="max-h-"] {
+  max-height: 78vh !important;
+  padding: 12px !important;
+}
+[role="dialog"][class*="sm:max-w-xl"] a[href^="/watch/"] {
+  gap: 16px !important;
+  padding: 12px !important;
+}
+[role="dialog"][class*="sm:max-w-xl"] a[href^="/watch/"] img {
+  width: 140px !important;
+}
+[role="dialog"][class*="sm:max-w-xl"] a[href^="/watch/"] span {
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+}
+@media (min-width: 64rem) {
+  [role="dialog"][class*="sm:max-w-xl"] > div[class*="max-h-"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    align-content: start;
+  }
+  [role="dialog"][class*="sm:max-w-xl"] > div[class*="max-h-"] > p {
+    grid-column: 1 / -1;
+  }
+}
