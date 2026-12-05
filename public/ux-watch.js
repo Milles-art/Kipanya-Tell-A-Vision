@@ -37,33 +37,19 @@
   window.addEventListener('online', offlineNotice);
   setTimeout(offlineNotice, 1200);
 
-  function youtubeLink() {
-    var player = document.querySelector('[class*="group/player"]');
-    var id = window.location.pathname.split('/').filter(Boolean).pop();
-    if (!id || !/^[\w-]{11}$/.test(id)) return;
-    var a = document.getElementById('ux-youtube-link');
-    if (!a) {
-      a = document.createElement('a');
-      a.id = 'ux-youtube-link';
-      a.className = 'ux-youtube-link';
-      a.href = 'https://www.youtube.com/watch?v=' + id + '#comments';
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = 'Join the conversation on YouTube ↗';
-    }
+  function removeExtras() {
+    var link = document.getElementById('ux-youtube-link');
+    if (link) link.remove();
+    var reactions = document.querySelector('[role="group"][aria-label="React to this video"]');
+    if (reactions) reactions.style.display = 'none';
     var off = Array.prototype.find.call(document.querySelectorAll('div'), function (d) {
       return d.children.length === 0 && d.textContent.trim() === 'Comments are off';
     });
-    var section = off ? (off.closest('section') || off.parentElement) : null;
-    if (section) {
-      Array.prototype.forEach.call(section.children, function (child) {
-        if (child !== a) child.style.display = 'none';
-      });
-      if (a.parentElement !== section) section.appendChild(a);
-    } else if (player && a.parentElement !== player.parentNode) {
-      player.parentNode.insertBefore(a, player.nextSibling);
+    if (off) {
+      var section = off.closest('section') || off.parentElement;
+      if (section) section.style.display = 'none';
     }
   }
-  window.addEventListener('load', function () { setTimeout(youtubeLink, 500); });
-  setTimeout(youtubeLink, 1300);
+  window.addEventListener('load', function () { setTimeout(removeExtras, 500); });
+  setTimeout(removeExtras, 1300);
 })();

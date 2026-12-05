@@ -164,15 +164,6 @@ nav[aria-label="Mobile"] a[data-status="active"]::before {
   }
 }
 
-.ux-youtube-link {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 10px;
-  font-size: 13px;
-  color: #b81c24;
-  text-decoration: underline;
-}
-
 .ux-offline-notice {
   position: absolute;
   inset: 0;
