@@ -108,3 +108,20 @@ footer .text-primary {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* Friendly message instead of a broken YouTube frame when offline. */
+.ux-offline-notice {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border-radius: inherit;
+  background: rgba(10, 10, 10, 0.82);
+  color: #f5f3ea;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+}

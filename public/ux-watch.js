@@ -18,4 +18,22 @@
     clearTimeout(window.__uxToastTimer);
     window.__uxToastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
   }, true);
+
+  function offlineNotice() {
+    var player = document.querySelector('[class*="group/player"]');
+    if (!player) return;
+    var notice = document.getElementById('ux-offline-notice');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'ux-offline-notice';
+      notice.className = 'ux-offline-notice';
+      notice.textContent = 'You are offline — YouTube playback needs a connection. Browsing and saved pages still work.';
+      player.appendChild(notice);
+    }
+    notice.style.display = navigator.onLine ? 'none' : 'flex';
+  }
+  window.addEventListener('load', function () { setTimeout(offlineNotice, 400); });
+  window.addEventListener('offline', offlineNotice);
+  window.addEventListener('online', offlineNotice);
+  setTimeout(offlineNotice, 1200);
 })();
