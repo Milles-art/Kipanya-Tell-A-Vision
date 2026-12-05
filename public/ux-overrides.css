@@ -34,3 +34,24 @@ footer .text-primary {
     line-height: 0.95 !important;
   }
 }
+
+/* Library guidance and cross-tab hint. */
+.ux-library-help {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #5c554c;
+}
+.ux-library-hint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #5c554c;
+}
+.ux-library-hint button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #b81c24;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
