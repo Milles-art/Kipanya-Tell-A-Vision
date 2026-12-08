@@ -2,4 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect('/admin'));
+Route::get('/', fn () => response()->json([
+    'app' => 'Kipanya Content backend',
+    'status' => 'ok',
+    'docs' => '/up',
+]));

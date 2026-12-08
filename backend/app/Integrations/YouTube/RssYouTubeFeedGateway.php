@@ -2,6 +2,8 @@
 
 namespace App\Integrations\YouTube;
 
+use Illuminate\Http\Client\Pool;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 use SimpleXMLElement;
@@ -15,12 +17,67 @@ final class RssYouTubeFeedGateway implements YouTubeFeedGateway
 
     public function fetchPlaylist(string $playlistId): array
     {
-        $feedUrl = rtrim((string) config('content.youtube.playlist_feed_url'), '=').'='.$playlistId;
+        $response = Http::timeout($this->timeout())
+            ->connectTimeout($this->connectTimeout())
+            ->retry(2, 300)
+            ->get($this->url($playlistId));
 
-        $response = Http::timeout((int) config('content.youtube.timeout', 15))
-            ->connectTimeout((int) config('content.youtube.connect_timeout', 5))
-            ->get($feedUrl);
+        return $this->parse($playlistId, $response);
+    }
 
+    public function fetchPlaylists(array $playlistIds): array
+    {
+        if ($playlistIds === []) {
+            return [];
+        }
+
+        $responses = Http::pool(function (Pool $pool) use ($playlistIds): array {
+            $requests = [];
+
+            foreach ($playlistIds as $playlistId) {
+                $requests[$playlistId] = $pool
+                    ->as($playlistId)
+                    ->timeout($this->timeout())
+                    ->connectTimeout($this->connectTimeout())
+                    ->retry(2, 300)
+                    ->get($this->url($playlistId));
+            }
+
+            return $requests;
+        });
+
+        $results = [];
+
+        foreach ($playlistIds as $playlistId) {
+            $response = $responses[$playlistId] ?? null;
+
+            try {
+                if (! $response instanceof Response) {
+                    throw $response instanceof Throwable
+                        ? $response
+                        : new RuntimeException("No response for playlist {$playlistId}.");
+                }
+
+                $results[$playlistId] = $this->parse($playlistId, $response);
+            } catch (Throwable $e) {
+                $results[$playlistId] = $e;
+            }
+        }
+
+        return $results;
+    }
+
+    /**
+     * @return array<int, array{
+     *     youtube_id: string,
+     *     title: string,
+     *     description: ?string,
+     *     published_at: ?string,
+     *     thumbnail_url: ?string
+     * }>
+     */
+    private function parse(string $playlistId, Response $response): array
+    {
         if (! $response->successful()) {
             throw new RuntimeException("YouTube feed returned HTTP {$response->status()} for playlist {$playlistId}.");
         }
@@ -35,6 +92,21 @@ final class RssYouTubeFeedGateway implements YouTubeFeedGateway
         }
 
         return $this->entries($xml);
+    }
+
+    private function url(string $playlistId): string
+    {
+        return rtrim((string) config('content.youtube.playlist_feed_url'), '=').'='.$playlistId;
+    }
+
+    private function timeout(): int
+    {
+        return (int) config('content.youtube.timeout', 15);
+    }
+
+    private function connectTimeout(): int
+    {
+        return (int) config('content.youtube.connect_timeout', 5);
     }
 
     /**
