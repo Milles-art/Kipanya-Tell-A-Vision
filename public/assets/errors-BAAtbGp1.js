@@ -1,0 +1,1 @@
+import{et as e}from"./api-CIZc5wb9.js";function t(t,n){if(t instanceof e){let e=t.data;if(typeof e==`object`&&e&&`message`in e&&typeof e.message==`string`)return e.message}return n}export{t};

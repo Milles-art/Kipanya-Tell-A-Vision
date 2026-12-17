@@ -6,6 +6,9 @@ const path = require("path");
 
 const PORT = Number(process.env.PORT || 5180);
 const PUBLIC = path.join(__dirname, "public");
+// Working admin (Laravel) proxied under /admin so one server serves everything.
+const ADMIN_HOST = process.env.ADMIN_HOST || "127.0.0.1";
+const ADMIN_PORT = Number(process.env.ADMIN_PORT || 8010);
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -32,6 +35,39 @@ function safeJoin(base, target) {
   return p.startsWith(base) ? p : null;
 }
 
+function proxyAdmin(req, res) {
+  const upstream = http.request(
+    {
+      host: ADMIN_HOST,
+      port: ADMIN_PORT,
+      method: req.method,
+      path: req.url,
+      headers: {
+        ...req.headers,
+        host: `localhost:${PORT}`,
+        "x-forwarded-host": req.headers.host || "",
+        "x-forwarded-proto": "http",
+      },
+    },
+    (up) => {
+      res.writeHead(up.statusCode || 502, up.headers);
+      up.pipe(res);
+    },
+  );
+  upstream.on("error", (err) => {
+    res.writeHead(502, { "Content-Type": "text/html; charset=utf-8" });
+    res.end(
+      `<!doctype html><meta charset="utf-8"><title>Admin offline</title>` +
+        `<body style="font-family:system-ui;padding:40px;background:#f6f1e7;color:#221c17">` +
+        `<h1 style="font-family:Georgia,serif">The admin server is not running</h1>` +
+        `<p>Start it from the project folder with:</p>` +
+        `<pre style="background:#fff;border:1px solid #e6dccb;border-radius:8px;padding:12px">cd backend &amp;&amp; php artisan serve --host=127.0.0.1 --port=${ADMIN_PORT}</pre>` +
+        `<p style="color:#7a6f63;font-size:13px">${err.message}</p></body>`,
+    );
+  });
+  req.pipe(upstream);
+}
+
 // The prerendered HTML contains a relative timestamp captured at mirror time.
 // Refresh it so client hydration sees the same text and React stays quiet.
 const PREMIERE_AT = Date.parse("2026-11-22T05:00:00Z");
@@ -49,6 +85,13 @@ const server = http.createServer((req, res) => {
     urlPath = "/";
   }
   if (urlPath === "/") urlPath = "/index.html";
+
+  // The admin and its JSON API are served by the real Laravel app beside
+  // this static server.
+  if (urlPath === "/admin" || urlPath.startsWith("/admin/") || urlPath === "/api" || urlPath.startsWith("/api/")) {
+    proxyAdmin(req, res);
+    return;
+  }
 
   // Hercules badge beacon; upstream 404s it. Answer locally to keep console clean.
   if (urlPath === "/_hercules/i") {

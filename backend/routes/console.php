@@ -9,5 +9,5 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('kipanya:ingest-youtube-videos')
-    ->everySixHours()
+    ->hourly()
     ->withoutOverlapping();

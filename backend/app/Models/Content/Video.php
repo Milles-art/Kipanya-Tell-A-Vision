@@ -2,11 +2,14 @@
 
 namespace App\Models\Content;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Video extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'youtube_id',
         'playlist_id',
@@ -15,7 +18,10 @@ class Video extends Model
         'description',
         'published_at',
         'thumbnail_url',
+        'view_count',
         'is_active',
+        'is_featured',
+        'is_short',
         'sort_order',
     ];
 
@@ -23,7 +29,10 @@ class Video extends Model
     {
         return [
             'published_at' => 'immutable_datetime',
+            'view_count' => 'integer',
             'is_active' => 'boolean',
+            'is_featured' => 'boolean',
+            'is_short' => 'boolean',
             'sort_order' => 'integer',
         ];
     }

@@ -11,6 +11,7 @@ class VideoTheme extends Model
         'slug',
         'name',
         'description',
+        'color',
         'sort_order',
         'is_active',
     ];

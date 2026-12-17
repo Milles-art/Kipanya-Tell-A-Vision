@@ -1,0 +1,1 @@
+import{pt as e}from"./api-CIZc5wb9.js";import{r as t}from"./site-shell-DLIy18CO.js";import{D as n}from"./index-CSw8VER1.js";var r=e(),i=()=>(0,r.jsx)(t,{children:(0,r.jsx)(n,{})});export{i as component};
