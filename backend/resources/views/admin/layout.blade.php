@@ -112,10 +112,6 @@
         .side-link:hover, .side-link.active { background: var(--sidebar-accent); color: var(--sidebar-foreground); }
         .side-foot { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--sidebar-border); display: grid; gap: .5rem; }
         .side-foot .side-link { font-size: 13px; font-weight: 400; }
-        .built-with {
-            font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: .16em;
-            text-transform: uppercase; color: var(--muted-foreground); padding: .25rem .75rem;
-        }
 
         .main { flex: 1; min-width: 0; padding: 1.5rem 1rem 6rem; }
         @media (min-width: 640px) { .main { padding-left: 1.5rem; padding-right: 1.5rem; } }
@@ -371,7 +367,6 @@
                 @csrf
                 <button type="submit" class="side-link">{!! \App\Support\Icon::logout() !!} Sign Out</button>
             </form>
-            <p class="built-with">Built with Hercules</p>
         </div>
     </aside>
 
