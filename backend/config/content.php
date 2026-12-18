@@ -25,4 +25,11 @@ return [
         'email' => env('ADMIN_EMAIL'),
         'password' => env('ADMIN_PASSWORD'),
     ],
+
+    /*
+     * Destination for messages sent through the public contact form.
+     */
+    'contact' => [
+        'email' => env('CONTACT_EMAIL', env('ADMIN_EMAIL', '')),
+    ],
 ];

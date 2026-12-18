@@ -62,7 +62,8 @@ log.
 | `/themes/{slug}` | Theme page with sortable episode list |
 | `/trending` | Chart ranked by views, filterable by theme |
 | `/watch/{youtubeId}` | Watch page (YouTube embed, increments the view counter) |
-| `/about`, `/contact` | Editorial pages |
+| `/about` | Editorial page |
+| `/contact` | Editorial page plus the contact form (emails `CONTACT_EMAIL`) |
 | `/sitemap.xml`, `/robots.txt` | SEO: generated sitemap and robots pointing at it |
 
 Hidden videos and inactive themes return 404, so the admin visibility toggles
@@ -101,6 +102,10 @@ edits to theme/visibility intact, and records each run in the sync log.
 2. **Configure the app.** `cd backend && cp .env.example .env`, then set
    `APP_URL`, `DB_PASSWORD`, `ADMIN_EMAIL` / `ADMIN_PASSWORD`, and generate a
    key with `php artisan key:generate`. `APP_DEBUG` must stay `false`.
+   For contact-form delivery set `MAIL_MAILER=smtp` with your provider's
+   `MAIL_HOST` / `MAIL_PORT` / `MAIL_USERNAME` / `MAIL_PASSWORD` /
+   `MAIL_SCHEME`, a real `MAIL_FROM_ADDRESS`, and `CONTACT_EMAIL` (the inbox
+   that should receive messages; defaults to `ADMIN_EMAIL`).
 3. **Deploy.** Run `./deploy.sh` from the project root. It installs Composer
    dependencies without dev packages, migrates, seeds the admin, and caches
    config/routes/views (`php artisan optimize`).

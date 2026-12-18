@@ -35,6 +35,65 @@
             </div>
         </div>
 
+        @push('head')
+            <style>
+                .contact-form label { display: block; font-size: .8rem; font-weight: 600; }
+                .contact-form :is(input, select, textarea) { margin-top: .35rem; width: 100%; border-radius: .5rem; border: 1px solid var(--input); background: var(--background); padding: .55rem .75rem; font-size: .875rem; color: var(--foreground); font-family: inherit; }
+                .contact-form :is(input, select, textarea):focus { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring), transparent 75%); }
+                .contact-form .field-error { display: block; margin-top: .25rem; font-size: .75rem; color: var(--destructive); }
+                .contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+                .contact-form .notice { border-radius: .5rem; border: 1px solid; padding: .6rem .9rem; font-size: .85rem; }
+                .contact-form .notice-ok { border-color: var(--primary); background: color-mix(in oklch, var(--primary), transparent 90%); }
+                .contact-form .notice-error { border-color: var(--destructive); background: color-mix(in oklch, var(--destructive), transparent 90%); }
+            </style>
+        @endpush
+
+        <form method="POST" action="{{ route('public.contact.store') }}" class="contact-form space-y-4 rounded-2xl border bg-card p-6">
+            @csrf
+            <div class="space-y-1">
+                <p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-primary uppercase">Tuma ujumbe</p>
+                <h2 class="font-display text-3xl tracking-wide uppercase">Send a message</h2>
+            </div>
+
+            @if (session('status'))
+                <p class="notice notice-ok">{{ session('status') }}</p>
+            @endif
+            @if (session('error'))
+                <p class="notice notice-error">{{ session('error') }}</p>
+            @endif
+
+            <div class="grid gap-4 sm:grid-cols-2">
+                <label>Name
+                    <input name="name" type="text" value="{{ old('name') }}" required maxlength="100" autocomplete="name">
+                    @error('name') <span class="field-error">{{ $message }}</span> @enderror
+                </label>
+                <label>Email
+                    <input name="email" type="email" value="{{ old('email') }}" required maxlength="150" autocomplete="email">
+                    @error('email') <span class="field-error">{{ $message }}</span> @enderror
+                </label>
+            </div>
+
+            <label>What is it about?
+                <select name="topic" required>
+                    @foreach ($topics as $topic)
+                        <option value="{{ $topic }}" @selected(old('topic') === $topic)>{{ $topic }}</option>
+                    @endforeach
+                </select>
+                @error('topic') <span class="field-error">{{ $message }}</span> @enderror
+            </label>
+
+            <label>Message
+                <textarea name="message" rows="5" required maxlength="5000" placeholder="Tell us what you have in mind...">{{ old('message') }}</textarea>
+                @error('message') <span class="field-error">{{ $message }}</span> @enderror
+            </label>
+
+            <div class="hp" aria-hidden="true">
+                <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <button type="submit" class="inline-flex h-10 cursor-pointer items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition hover:bg-primary/80">Send message</button>
+        </form>
+
         <div class="flex flex-col items-start gap-4 rounded-2xl bg-sidebar p-8 text-sidebar-foreground sm:flex-row sm:items-center sm:justify-between">
             <div class="space-y-1">
                 <p class="font-display text-3xl tracking-wide uppercase">Find us on YouTube</p>
