@@ -15,7 +15,12 @@ class WatchController
             ->where('youtube_id', $youtubeId)
             ->firstOrFail();
 
-        $video->increment('view_count');
+        // Count one view per video per session instead of every reload.
+        $viewedKey = 'viewed-video-'.$video->getKey();
+        if (! session()->has($viewedKey)) {
+            $video->increment('view_count');
+            session()->put($viewedKey, true);
+        }
 
         $related = Video::query()
             ->active()

@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\SyncController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Admin\VideoController;
 use App\Http\Controllers\Site\HomeController;
+use App\Http\Controllers\Site\SitemapController;
 use App\Http\Controllers\Site\ThemePageController;
 use App\Http\Controllers\Site\TrendingController;
 use App\Http\Controllers\Site\WatchController;
@@ -19,6 +20,12 @@ Route::get('/trending', TrendingController::class)->name('public.trending');
 Route::get('/watch/{youtubeId}', WatchController::class)->name('public.watch');
 Route::view('/about', 'public.about')->name('public.about');
 Route::view('/contact', 'public.contact')->name('public.contact');
+Route::get('/sitemap.xml', SitemapController::class)->name('public.sitemap');
+Route::get('/robots.txt', fn () => response(
+    "User-agent: *\nAllow: /\nSitemap: ".url('/sitemap.xml')."\n",
+    200,
+    ['Content-Type' => 'text/plain'],
+))->name('public.robots');
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::get('login', [AuthController::class, 'create'])->name('login');

@@ -86,4 +86,26 @@ class PublicSiteTest extends TestCase
             ->assertSee('Fikra hit')
             ->assertDontSee('Kalamu hit');
     }
+
+    public function test_sitemap_lists_only_visible_content(): void
+    {
+        $theme = $this->theme();
+        Video::factory()->create(['youtube_id' => 'visible123', 'theme_id' => $theme->id]);
+        Video::factory()->create(['youtube_id' => 'hidden123', 'is_active' => false]);
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+            ->assertSee('/watch/visible123')
+            ->assertSee('/themes/kalamu')
+            ->assertDontSee('hidden123');
+    }
+
+    public function test_robots_txt_points_to_the_sitemap(): void
+    {
+        $this->get('/robots.txt')
+            ->assertOk()
+            ->assertSee('Sitemap:')
+            ->assertSee('/sitemap.xml');
+    }
 }

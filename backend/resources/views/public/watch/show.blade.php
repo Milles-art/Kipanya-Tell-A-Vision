@@ -2,6 +2,28 @@
 
 @section('title', $video->title.' | Kipanya Tell A Vision')
 @section('description', \Illuminate\Support\Str::limit(strip_tags($video->description ?: $video->title), 150))
+@section('og-type', 'video.other')
+@section('og-image', $video->thumbnail_url ? url($video->thumbnail_url) : 'https://i.ytimg.com/vi/'.$video->youtube_id.'/hqdefault.jpg')
+
+@push('head')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'VideoObject',
+            'name' => $video->title,
+            'description' => \Illuminate\Support\Str::limit(strip_tags($video->description ?: $video->title), 200),
+            'thumbnailUrl' => $video->thumbnail_url ? url($video->thumbnail_url) : 'https://i.ytimg.com/vi/'.$video->youtube_id.'/hqdefault.jpg',
+            'uploadDate' => $video->published_at?->toIso8601String(),
+            'url' => route('public.watch', $video->youtube_id),
+            'embedUrl' => 'https://www.youtube.com/embed/'.$video->youtube_id,
+            'interactionStatistic' => [
+                '@type' => 'InteractionCounter',
+                'interactionType' => 'https://schema.org/WatchAction',
+                'userInteractionCount' => $video->view_count,
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endpush
 
 @section('content')
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 grid gap-10 py-8 lg:grid-cols-[1fr_360px] lg:py-10">

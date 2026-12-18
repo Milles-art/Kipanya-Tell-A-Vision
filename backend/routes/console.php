@@ -11,3 +11,7 @@ Artisan::command('inspire', function () {
 Schedule::command('kipanya:ingest-youtube-videos')
     ->hourly()
     ->withoutOverlapping();
+
+Schedule::command('kipanya:backup-database')
+    ->dailyAt('03:15')
+    ->withoutOverlapping();

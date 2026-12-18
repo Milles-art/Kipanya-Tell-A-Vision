@@ -44,16 +44,14 @@ directory lives in `/tmp/opencode/mysql-data`; if it is wiped on reboot, rerun
 ## Admin
 
 The admin lives at <http://localhost:5180/admin> and signs in at
-`/admin/login`:
-
-- Email: `admin@kipanya.local`
-- Password: `kipanya-admin-2026`
+`/admin/login`. Credentials come from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in
+`backend/.env` (the local admin password was rotated; read it from `.env`).
+The account is created by `php artisan db:seed --class=AdminUserSeeder`.
 
 It has dashboard stats, latest uploads, feature/hide toggles, video editing
 (title, description, theme, visibility), add-by-YouTube-link, remove video,
 theme cards with colors, theme detail with add-videos, YouTube sync and a sync
-log. Credentials come from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `backend/.env`
-and are created by `php artisan db:seed --class=AdminUserSeeder`.
+log.
 
 ## Public site
 
@@ -65,6 +63,7 @@ and are created by `php artisan db:seed --class=AdminUserSeeder`.
 | `/trending` | Chart ranked by views, filterable by theme |
 | `/watch/{youtubeId}` | Watch page (YouTube embed, increments the view counter) |
 | `/about`, `/contact` | Editorial pages |
+| `/sitemap.xml`, `/robots.txt` | SEO: generated sitemap and robots pointing at it |
 
 Hidden videos and inactive themes return 404, so the admin visibility toggles
 control the public site directly.
@@ -108,7 +107,8 @@ edits to theme/visibility intact, and records each run in the sync log.
 4. **Serve.** Use PHP-FPM + nginx (never `php artisan serve`). The web root is
    `backend/public`; every route goes through `index.php`. Terminate HTTPS at
    nginx and set `TRUSTED_PROXIES` to your proxy IP.
-5. **Supervise** `php artisan schedule:work` (hourly YouTube sync). A queue
+5. **Supervise** `php artisan schedule:work` (hourly YouTube sync and the
+   nightly database backup to `storage/app/backups`, keeping 7 dumps). A queue
    worker is optional; nothing is queued today.
 
 Example nginx site (adjust paths, socket version and certificate paths):

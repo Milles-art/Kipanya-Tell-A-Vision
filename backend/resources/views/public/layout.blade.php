@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Kipanya Tell A Vision')</title>
     <meta name="description" content="@yield('description', 'Every episode from Kipanya Tell A Vision, sorted by theme and played right here.')">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:site_name" content="Kipanya Tell A Vision">
+    <meta property="og:type" content="@yield('og-type', 'website')">
+    <meta property="og:title" content="@yield('title', 'Kipanya Tell A Vision')">
+    <meta property="og:description" content="@yield('description', 'Every episode from Kipanya Tell A Vision, sorted by theme and played right here.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    @hasSection('og-image')
+        <meta property="og:image" content="@yield('og-image')">
+    @endif
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', 'Kipanya Tell A Vision')">
+    <meta name="twitter:description" content="@yield('description', 'Every episode from Kipanya Tell A Vision, sorted by theme and played right here.')">
+    @stack('head')
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/_hercules/font/css2.css">
     <link rel="stylesheet" href="/assets/site.css">
