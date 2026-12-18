@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Prepare the Laravel backend for hosting. Run after copying .env.example to .env
-# and filling in the production values (including the MySQL password).
+# Prepare the Kipanya app for hosting (public site + admin + API in one
+# Laravel app). Run after copying .env.example to .env and filling in the
+# production values (including the MySQL password).
 set -euo pipefail
 
 cd "$(dirname "$0")/backend"

@@ -47,6 +47,11 @@ class Video extends Model
         return $this->belongsTo(VideoTheme::class, 'theme_id');
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
     public function getWatchUrlAttribute(): string
     {
         return 'https://www.youtube.com/watch?v='.$this->youtube_id;
