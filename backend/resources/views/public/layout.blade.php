@@ -34,6 +34,18 @@
             } catch (e) {}
         })();
     </script>
+    <style>
+        .nav-link { position: relative; }
+        .nav-link:hover { background: color-mix(in oklch, var(--foreground), transparent 94%); }
+        .nav-link-active { color: var(--foreground); }
+        .nav-link-active::after { content: ""; position: absolute; left: .75rem; right: .75rem; bottom: .15rem; height: 2px; border-radius: 9999px; background: var(--primary); }
+        [data-site-header] { transition: box-shadow .2s ease; }
+        [data-site-header].is-scrolled { box-shadow: 0 10px 30px -20px rgba(0, 0, 0, .5); }
+        .mobile-nav { display: none; border-bottom: 1px solid var(--border); background: var(--background); }
+        .mobile-nav.open { display: block; }
+        .mobile-nav-link:hover { background: color-mix(in oklch, var(--foreground), transparent 94%); }
+        .mobile-nav-link-active { background: color-mix(in oklch, var(--primary), transparent 90%); color: var(--foreground); }
+    </style>
 </head>
 <body>
 <div class="flex min-h-screen flex-col bg-background">
@@ -59,10 +71,32 @@
 
         var menu = document.querySelector("[data-mobile-menu]");
         var mobileNav = document.getElementById("mobile-nav");
-        menu && menu.addEventListener("click", function () {
-            var hidden = mobileNav.classList.toggle("hidden");
-            menu.setAttribute("aria-expanded", hidden ? "false" : "true");
-        });
+        function closeMenu() {
+            if (!mobileNav) return;
+            mobileNav.classList.remove("open");
+            menu && menu.setAttribute("aria-expanded", "false");
+        }
+        if (menu && mobileNav) {
+            menu.addEventListener("click", function () {
+                var open = mobileNav.classList.toggle("open");
+                menu.setAttribute("aria-expanded", open ? "true" : "false");
+            });
+            mobileNav.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", closeMenu);
+            });
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") closeMenu();
+            });
+        }
+
+        var header = document.querySelector("[data-site-header]");
+        if (header) {
+            var onScroll = function () {
+                header.classList.toggle("is-scrolled", window.scrollY > 8);
+            };
+            onScroll();
+            window.addEventListener("scroll", onScroll, { passive: true });
+        }
     })();
 </script>
 </body>
