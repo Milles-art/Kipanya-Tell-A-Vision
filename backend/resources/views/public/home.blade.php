@@ -67,8 +67,11 @@
                     @foreach ($latest->take(3) as $item)
                         <div style="transform:translateY(12px)">
                             <a class="group block cursor-pointer space-y-1.5" href="{{ route('public.watch', $item->youtube_id) }}">
-                                <div class="aspect-video overflow-hidden rounded-md bg-muted">
+                                <div class="relative aspect-video overflow-hidden rounded-md bg-muted">
                                     <img alt="" class="size-full object-cover transition group-hover:scale-105" src="{{ $item->thumbnail_url ?: 'https://i.ytimg.com/vi/'.$item->youtube_id.'/hqdefault.jpg' }}"/>
+                                    <span class="absolute right-1.5 bottom-1.5 grid size-5 place-items-center rounded bg-primary text-primary-foreground" title="Video">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play size-2.5 fill-current" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+                                    </span>
                                 </div>
                                 <p class="line-clamp-2 text-xs font-semibold break-words">{{ $item->title }}</p>
                             </a>
